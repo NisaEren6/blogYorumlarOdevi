@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog ve Yorumlar</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #f8fafc; color: #0f172a; }
+    header { background: #334155; color: white; padding: 24px 16px; text-align: center; }
+    main { max-width: 820px; margin: 24px auto; padding: 0 16px; display: grid; gap: 20px; }
+    .post { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .meta { font-size: 13px; color: #64748b; margin-bottom: 10px; }
+    .comments { margin-top: 16px; padding-top: 12px; border-top: 1px solid #e2e8f0; }
+    .comment { background: #f1f5f9; padding: 10px 12px; border-radius: 8px; margin-bottom: 8px; font-size: 14px; }
+    .comment strong { color: #1e293b; }
+    form { display: grid; gap: 8px; margin-top: 12px; }
+    input, textarea, button { padding: 9px 12px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 14px; }
+    button { background: #334155; color: white; border: none; cursor: pointer; font-weight: 600; justify-self: start; }
+    button:hover { background: #1e293b; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Öğrenci Blogu</h1>
+    <p>Yazılar ve Okuyucu Yorumları</p>
+  </header>
+
+  <main id="blogList"></main>
+
+  <script>
+    const yazilar = [
+      {
+        id: 1,
+        baslik: "Üniversitede İlk Web Projem",
+        yazar: "Nisa",
+        tarih: "12 Aralık 2026",
+        icerik: "HTML, CSS ve JavaScript kullanarak ilk kez GitHub ve Vercel üzerinden canlıya bir proje aldım. Klasör yapısını ve index.html mantığını oturtmak bayağı hızlandırdı.",
+        yorumlar: [
+          { uye: "Ahmet", metin: "Eline sağlık, sade ve anlaşılır olmuş." },
+          { uye: "Zeynep", metin: "Vercel ile yayınlamak gerçekten çok pratik, ben de deneyeceğim." }
+        ]
+      },
+      {
+        id: 2,
+        baslik: "API Kullanırken Dikkat Ettiğim Şeyler",
+        yazar: "Nisa",
+        tarih: "16 Aralık 2026",
+        icerik: "Ücretsiz API'lerden veri çekerken yükleniyor ekranı koymak ve hata durumlarını yakalamak uygulamanın yarım kalmasını engelliyor.",
+        yorumlar: [
+          { uye: "Can", metin: "Hata mesajı eklemek çok iyi fikir, yoksa sayfa donmuş gibi duruyor." }
+        ]
+      },
+      {
+        id: 3,
+        baslik: "Final Öncesi Çalışma Düzeni",
+        yazar: "Nisa",
+        tarih: "19 Aralık 2026",
+        icerik: "Hem haftalık ödevleri hem sınavları aynı anda götürmek zor oluyor ama küçük parçalara bölüp erken teslim edince son gün stresi kalmıyor.",
+        yorumlar: [
+          { uye: "Elif", metin: "Aynen, son güne bırakınca her şey üst üste biniyor." }
+        ]
+      }
+    ];
+
+    const list = document.getElementById("blogList");
+
+    function render() {
+      list.innerHTML = yazilar.map(y => `
+        <article class="post">
+          <h2>${y.baslik}</h2>
+          <div class="meta">${y.yazar} · ${y.tarih}</div>
+          <p>${y.icerik}</p>
+          <div class="comments">
+            <h4>Yorumlar (${y.yorumlar.length})</h4>
+            ${y.yorumlar.map(c => `<div class="comment"><strong>${c.uye}:</strong> ${c.metin}</div>`).join("")}
+            <form onsubmit="yorumEkle(event, ${y.id})">
+              <input type="text" name="uye" placeholder="Adınız" required />
+              <textarea name="metin" rows="2" placeholder="Yorumunuz..." required></textarea>
+              <button type="submit">Yorum Ekle</button>
+            </form>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    window.yorumEkle = function(e, id) {
+      e.preventDefault();
+      const form = e.target;
+      const yazi = yazilar.find(y => y.id === id);
+      if (!yazi) return;
+      yazi.yorumlar.push({
+        uye: form.uye.value.trim(),
+        metin: form.metin.value.trim()
+      });
+      render();
+    };
+
+    render();
+  </script>
+</body>
+</html>
